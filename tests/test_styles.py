@@ -100,14 +100,26 @@ class StylesTest(unittest.TestCase):
         self.assertTrue(any("transition: opacity 200ms var(--ease-out)" in r for r in rules))
         self.assertRegex(self.css, r"@starting-style\s*\{\s*\.chapter__player\s*\{\s*opacity:\s*0;")
 
-    def test_hero_sticker_slaps_in_without_hiding(self):
-        keyframes = re.search(r"@keyframes sticker-slap\s*\{(.*?)\}\s*\}", self.css, re.S)
+    def test_hero_sticker_boils_like_stop_motion(self):
+        keyframes = re.search(r"@keyframes sticker-boil\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(keyframes)
-        self.assertNotIn("opacity", keyframes.group(1), "the hero image must be visible from the first frame")
-        self.assertIn("scale(0.96) rotate(-8deg)", keyframes.group(1))
+        frames = re.findall(r"translate\((-?\d+)px,\s*(-?\d+)px\)\s*rotate\((-?[\d.]+)deg\)", keyframes.group(1))
+        self.assertEqual(len(set(frames)), 3, "three distinct poses")
+        for dx, dy, deg in frames:
+            self.assertLessEqual(max(abs(int(dx)), abs(int(dy))), 2, "poses stay within 2px")
+            self.assertLessEqual(abs(float(deg) + 4), 1, "tilt stays within 1deg of the resting -4deg")
+        self.assertNotIn("opacity", keyframes.group(1))
+
+    def test_hero_sticker_boil_stops_before_five_seconds(self):
         img = re.search(r"(?m)^\.hero__art img\s*\{([^}]*)\}", self.css).group(1)
-        self.assertIn("animation: sticker-slap 450ms cubic-bezier(0.34, 1.4, 0.64, 1)", img)
+        anim = re.search(r"animation:\s*sticker-boil\s+(\d+)ms\s+steps\(1,\s*end\)\s+(\d+)\s+forwards;", img)
+        # forwards keeps the finished animation alive (resting on the 100% pose = the resting pose) so that
+        # getAnimations() still returns it and sticker.js can replay it.
+        self.assertIsNotNone(anim, "held frames (steps), a finite iteration count and fill-mode forwards")
+        duration_ms, iterations = int(anim.group(1)), int(anim.group(2))
+        self.assertLess(duration_ms * iterations, 5000, "WCAG 2.2.2: auto-moving content must stop within 5s")
         self.assertIn("transform: rotate(-4deg)", img)
+        self.assertNotIn("sticker-slap", self.css)
 
     def test_play_button_scales_on_hover(self):
         rule = re.search(r"(?m)^\.chapter__play\s*\{([^}]*)\}", self.css).group(1)

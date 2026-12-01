@@ -46,6 +46,9 @@ class PageStructureTest(unittest.TestCase):
         self.assertTrue(img.attrs.get("width") and img.attrs.get("height"))
         self.assertEqual(img.attrs.get("fetchpriority"), "high")
 
+    def test_sticker_script_loaded(self):
+        self.assertRegex(self.source, r'<script type="module" src="sticker\.js"></script>')
+
     def test_single_h1(self):
         h1s = self.tags("h1")
         self.assertEqual(len(h1s), 1)
