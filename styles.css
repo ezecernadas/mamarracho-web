@@ -272,21 +272,21 @@ section[id] {
 }
 
 .hero__art {
-  background: var(--orange);
-  aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  position: relative;
+  /* Sky, not orange: the skateboard deck is orange and would vanish into it. */
+  background: var(--sky);
+  aspect-ratio: 5 / 4;
   overflow: hidden;
 }
 
 .hero__art img {
-  width: 56%;
-  height: auto;
-  background: var(--bg);
-  border: var(--border);
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0;
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  transform: rotate(-4deg);
+  filter: drop-shadow(6px 6px 0 var(--ink));
 }
 
 @media (max-width: 720px) {

@@ -36,6 +36,16 @@ class PageStructureTest(unittest.TestCase):
         for target in ("popup", "serie", "cookies"):
             self.assertIn(f'id="{target}"', self.source)
 
+    def test_hero_uses_skate_monkey(self):
+        hero = self.root.find_all(lambda n: "hero__art" in n.classes)[0]
+        imgs = hero.find_all(lambda n: n.tag == "img")
+        self.assertEqual(len(imgs), 1)
+        img = imgs[0]
+        self.assertEqual(img.attrs.get("src"), "assets/mono-skate.svg")
+        self.assertEqual(img.attrs.get("alt"), "El mono de Mamarracho andando en skate")
+        self.assertEqual((img.attrs.get("width"), img.attrs.get("height")), ("1527", "1689"))
+        self.assertEqual(img.attrs.get("fetchpriority"), "high")
+
     def test_single_h1(self):
         h1s = self.tags("h1")
         self.assertEqual(len(h1s), 1)
