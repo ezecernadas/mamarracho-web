@@ -189,7 +189,9 @@ class StylesTest(unittest.TestCase):
     def test_team_intro_follows_the_ruled_lines(self):
         intro = re.search(r"(?m)^\.team__intro\s*\{([^}]*)\}", self.css).group(1)
         self.assertIn("line-height: 32px", intro, "one text line per ruled line")
-        self.assertRegex(intro, r"max-width:\s*\d+ch")
+        # 1ch is the width of "0", wider than the average letter: 58ch holds about 75 real characters.
+        self.assertIn("max-width: 58ch", intro, "about 75 characters per line")
+        self.assertIn("font-size: 1.25rem", intro)
 
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
