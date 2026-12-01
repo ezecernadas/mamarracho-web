@@ -148,6 +148,16 @@ class StylesTest(unittest.TestCase):
                 base = re.search(r"(?m)^" + re.escape(selector), self.css)
                 self.assertLess(base.start(), start, f"{selector} base rule must come before the reduced-motion block")
 
+    def test_nav_is_prominent_on_desktop(self):
+        nav = re.search(r"(?m)^\.nav\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("min-height: 76px", nav)
+        logo = re.search(r"(?m)^\.nav__logo\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("width: 190px", logo)
+        self.assertIn("height: 50px", logo)
+        link = re.search(r"(?m)^\.nav__link\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("font-size: 1.25rem", link)
+        self.assertIn("scroll-margin-top: 112px", self.css)
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")
