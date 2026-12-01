@@ -36,7 +36,7 @@ class CookiesAndHowItWorksTest(unittest.TestCase):
     def test_how_it_works_steps(self):
         steps = self.section("como-funciona").find_all(lambda n: n.tag == "li" and "step" in n.classes)
         self.assertEqual(len(steps), 3)
-        self.assertIn("Instagram", steps[0].text())
+        self.assertEqual(steps[0].text(), "1 Avisamos por Instagram dónde y cuándo es el próximo pop up.")
         self.assertIn("vení temprano", steps[2].text().lower())
 
     def test_goal_progress(self):
