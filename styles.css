@@ -273,20 +273,20 @@ section[id] {
 
 .hero__art {
   position: relative;
-  /* Sky, not orange: the skateboard deck is orange and would vanish into it. */
-  background: var(--sky);
+  /* The monkey is a white-bordered sticker, so its orange deck stays visible on the brand orange. */
+  background: var(--orange);
   aspect-ratio: 5 / 4;
   overflow: hidden;
 }
 
 .hero__art img {
   position: absolute;
-  inset: 6%;
-  width: 88%;
-  height: 88%;
+  inset: 1%;
+  width: 98%;
+  height: 98%;
   object-fit: contain;
   transform: rotate(-4deg);
-  filter: drop-shadow(6px 6px 0 var(--ink));
+  filter: drop-shadow(5px 5px 0 rgba(30, 10, 46, 0.35));
 }
 
 @media (max-width: 720px) {

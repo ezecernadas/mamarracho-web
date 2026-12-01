@@ -87,6 +87,10 @@ class StylesTest(unittest.TestCase):
         rule = re.search(r"\.hero h1\s*\{([^}]*)\}", self.css).group(1)
         self.assertIn("4rem)", rule)
 
+    def test_hero_art_on_brand_orange(self):
+        rule = re.search(r"\.hero__art\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("background: var(--orange)", rule)
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")
