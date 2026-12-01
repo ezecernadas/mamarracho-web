@@ -35,6 +35,13 @@ class StylesTest(unittest.TestCase):
     def test_focus_visible_rule(self):
         self.assertRegex(self.css, r":focus-visible\s*\{[^}]*outline\s*:")
 
+    def test_nav_focus_visible_contrasts_with_navbar(self):
+        rule = re.search(r"\.nav\s+:focus-visible\s*\{([^}]*)\}", self.css)
+        self.assertIsNotNone(rule, "navbar needs its own :focus-visible rule (navbar bg is violet)")
+        color = re.search(r"outline(?:-color)?\s*:[^;]*?(var\(--[\w-]+\)|#[0-9a-fA-F]{3,6})", rule.group(1))
+        self.assertIsNotNone(color)
+        self.assertNotEqual(color.group(1), "var(--violet)")
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")

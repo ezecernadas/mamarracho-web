@@ -170,6 +170,10 @@ h3 {
   text-decoration: none;
 }
 
+.nav :focus-visible {
+  outline-color: var(--white);
+}
+
 .nav__link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
