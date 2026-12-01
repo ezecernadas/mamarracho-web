@@ -49,9 +49,10 @@ class StylesTest(unittest.TestCase):
         self.assertIn("transition-duration: 0s", rule.group(1))
 
     def test_hover_only_on_hover_devices(self):
-        outside = re.sub(r"@media\s*\(hover:\s*hover\)\s*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}", "", self.css)
-        self.assertNotRegex(outside, r":hover", "every :hover rule must sit inside @media (hover: hover)")
-        self.assertRegex(self.css, r"@media\s*\(hover:\s*hover\)")
+        gate = r"@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)"
+        outside = re.sub(gate + r"\s*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}", "", self.css)
+        self.assertNotRegex(outside, r":hover", "every :hover rule must sit inside the hover+fine-pointer media query")
+        self.assertRegex(self.css, gate)
 
     def test_font_sizes_scale_with_user_setting(self):
         sizes = re.findall(r"font-size\s*:\s*([^;]+);", self.css)
@@ -90,6 +91,41 @@ class StylesTest(unittest.TestCase):
     def test_hero_art_on_brand_orange(self):
         rule = re.search(r"\.hero__art\s*\{([^}]*)\}", self.css).group(1)
         self.assertIn("background: var(--orange)", rule)
+
+    def test_ease_out_token(self):
+        self.assertIn("--ease-out: cubic-bezier(0.23, 1, 0.32, 1)", self.css)
+
+    def test_player_fades_in(self):
+        rules = re.findall(r"(?m)^\.chapter__player\s*\{([^}]*)\}", self.css)
+        self.assertTrue(any("transition: opacity 200ms var(--ease-out)" in r for r in rules))
+        self.assertRegex(self.css, r"@starting-style\s*\{\s*\.chapter__player\s*\{\s*opacity:\s*0;")
+
+    def test_hero_sticker_slaps_in_without_hiding(self):
+        keyframes = re.search(r"@keyframes sticker-slap\s*\{(.*?)\}\s*\}", self.css, re.S)
+        self.assertIsNotNone(keyframes)
+        self.assertNotIn("opacity", keyframes.group(1), "the hero image must be visible from the first frame")
+        self.assertIn("scale(0.96) rotate(-8deg)", keyframes.group(1))
+        img = re.search(r"(?m)^\.hero__art img\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("animation: sticker-slap 450ms cubic-bezier(0.34, 1.4, 0.64, 1)", img)
+        self.assertIn("transform: rotate(-4deg)", img)
+
+    def test_play_button_scales_on_hover(self):
+        rule = re.search(r"(?m)^\.chapter__play\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("transition: transform 160ms var(--ease-out)", rule)
+        self.assertRegex(self.css, r"\.chapter:hover \.chapter__play\s*\{[^}]*transform:\s*scale\(1\.08\)")
+
+    def test_reduced_motion_removes_new_motion(self):
+        block = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\n\}", self.css, re.S).group(1)
+        self.assertRegex(block, r"\.hero__art img\s*\{\s*animation:\s*none;")
+        self.assertRegex(block, r"\.chapter__play\s*\{\s*transition:\s*none;")
+
+    def test_reduced_motion_block_comes_last(self):
+        # Same-specificity rules later in the file would override it, so it must follow every rule it disables.
+        start = self.css.find("@media (prefers-reduced-motion: reduce)")
+        for selector in (".btn {", ".hero__art img {", ".chapter__play {"):
+            with self.subTest(selector=selector):
+                base = re.search(r"(?m)^" + re.escape(selector), self.css)
+                self.assertLess(base.start(), start, f"{selector} base rule must come before the reduced-motion block")
 
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
