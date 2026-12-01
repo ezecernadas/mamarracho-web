@@ -45,6 +45,18 @@ class PopupSectionTest(unittest.TestCase):
         card = re.sub(r"<!--.*?-->", "", self.block(), flags=re.S)
         self.assertEqual(card.count("Instagram"), 1, "one Instagram button, no repeated note")
 
+    def test_popup_map(self):
+        card = re.sub(r"<!--.*?-->", "", self.block(), flags=re.S)
+        root = parse(card)
+        frames = root.find_all(lambda n: n.tag == "iframe")
+        self.assertEqual(len(frames), 1, "one map in the pop up card")
+        frame = frames[0]
+        self.assertEqual(frame.attrs.get("src"), "https://www.google.com/maps?q=Av.+Nazca+2893,+CABA&hl=es&output=embed")
+        self.assertEqual(frame.attrs.get("loading"), "lazy", "the map is heavy: only load it near the viewport")
+        self.assertIn("Nazca 2893", frame.attrs.get("title", ""))
+        self.assertEqual(frame.attrs.get("referrerpolicy"), "no-referrer-when-downgrade")
+        self.assertTrue(any("popup__map" in a.classes for a in frame.ancestors()))
+
     def test_popup_empty_state_commented(self):
         block = self.block()
         self.assertIn(EMPTY_STATE, block)

@@ -15,7 +15,9 @@ mask that draws the navbar logo.
 ## Update the next pop up
 
 Edit the block between `<!-- POPUP:START -->` and `<!-- POPUP:END -->` in `index.html`.
-The "no pop up announced" version is in the same block, commented out.
+When the address changes, update it in three places: the visible text, the "Cómo llegar" link and the
+map `<iframe>` (`q=` parameter, with spaces as `+`). The "no pop up announced" version is in the same block,
+commented out.
 
 ## Tests
 

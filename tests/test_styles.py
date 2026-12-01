@@ -158,6 +158,15 @@ class StylesTest(unittest.TestCase):
         self.assertIn("font-size: 1.25rem", link)
         self.assertIn("scroll-margin-top: 112px", self.css)
 
+    def test_popup_card_puts_map_beside_info(self):
+        card = re.search(r"(?m)^\.popup__card\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("display: grid", card)
+        # Info gets 3/5 so the date keeps one line; the map gets 2/5.
+        self.assertRegex(card, r"grid-template-columns:\s*minmax\(0,\s*3fr\)\s+minmax\(0,\s*2fr\)")
+        stacked = re.search(r"@media \(max-width: 860px\)\s*\{\s*\.popup__card\s*\{([^}]*)\}", self.css)
+        self.assertIsNotNone(stacked, "the map stacks under the info on narrow screens")
+        self.assertIn("grid-template-columns: 1fr", stacked.group(1))
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")

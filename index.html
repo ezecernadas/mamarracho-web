@@ -45,29 +45,34 @@
       <h2 id="popup-title">Próximo pop up</h2>
 
       <!-- POPUP:START -->
-      <!-- To update: change the datetime, the date/time text, the place, the cookie count
-           and the place in the Maps link (spaces as +). -->
+      <!-- To update: change the datetime, the date/time text, the place, and the address in BOTH the
+           "Cómo llegar" link and the map iframe (spaces as +). -->
       <div class="popup__card box">
-        <p class="popup__when">
-          <time datetime="2026-12-06T15:00"><span>Dom 06/12 ·</span> <span>15:00</span></time>
-        </p>
-        <p class="popup__where">Punto de Partida</p>
-        <p class="popup__address">Av. Nazca 2893, CABA</p>
-        <ul class="popup__details">
-          <li>Con reserva previa: turnos de 1 hora</li>
-          <li>Cada turno incluye cookie + bebida</li>
-          <li>Juego de mesa con premios para los que ganen</li>
-        </ul>
-        <div class="popup__footer">
-          <div class="popup__actions">
-            <a class="btn btn--secondary" href="https://www.instagram.com/mamarracho.ar/" target="_blank" rel="noopener">Instagram</a>
-            <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&query=Av.+Nazca+2893,+CABA" target="_blank" rel="noopener">Cómo llegar</a>
+        <div class="popup__info">
+          <p class="popup__when">
+            <time datetime="2026-12-06T15:00"><span>Dom 06/12 ·</span> <span>15:00</span></time>
+          </p>
+          <p class="popup__where">Punto de Partida</p>
+          <p class="popup__address">Av. Nazca 2893, CABA</p>
+          <ul class="popup__details">
+            <li>Con reserva previa: turnos de 1 hora</li>
+            <li>Cada turno incluye cookie + bebida</li>
+            <li>Juego de mesa con premios para los que ganen</li>
+          </ul>
+          <div class="popup__footer">
+            <div class="popup__actions">
+              <a class="btn btn--secondary" href="https://www.instagram.com/mamarracho.ar/" target="_blank" rel="noopener">Instagram</a>
+              <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&query=Av.+Nazca+2893,+CABA" target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
           </div>
+        </div>
+        <div class="popup__map">
+          <iframe src="https://www.google.com/maps?q=Av.+Nazca+2893,+CABA&hl=es&output=embed" title="Mapa: Punto de Partida, Av. Nazca 2893, CABA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
 
       <!-- No pop up announced: comment out the card above and uncomment this one.
-      <div class="popup__card box">
+      <div class="popup__card popup__card--empty box">
         <p class="popup__where">Pronto anunciamos el próximo. Seguinos en Instagram.</p>
         <div class="popup__footer">
           <a class="btn btn--secondary" href="https://www.instagram.com/mamarracho.ar/" target="_blank" rel="noopener">Instagram</a>
