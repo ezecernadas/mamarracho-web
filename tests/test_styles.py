@@ -177,6 +177,14 @@ class StylesTest(unittest.TestCase):
         self.assertIsNotNone(odd, "odd members sit lower: down, up, down, up")
         self.assertIn("margin-top: 36px", odd.group(1))
 
+    def test_team_sits_on_notebook_paper(self):
+        team = re.search(r"(?m)^\.team\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("repeating-linear-gradient", team, "ruled lines")
+        self.assertIn("var(--paper)", team)
+        self.assertNotIn("border:", team, "paper, not a card: no border")
+        self.assertNotIn("box-shadow", team)
+        self.assertRegex(self.css, r"--paper:\s*#[0-9A-Fa-f]{6}")
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")

@@ -10,6 +10,9 @@
   --sky: #61D1F9;
   --skin: #FFC599;
   --ink: #1E0A2E;
+  --paper: #FFFDF6;
+  --paper-rule: #CFE3F5;
+  --paper-margin: #F4A6B8;
   --white: #FFFFFF;
 
   --font-display: 'Lilita One', system-ui, sans-serif;
@@ -546,6 +549,20 @@ section[id] {
 
 .team {
   padding-block: var(--space-xl);
+  margin-block: var(--space-l);
+  border-radius: 6px;
+  /* A sheet of ruled notebook paper, like the one they use to introduce themselves in the series.
+     Paper, not a card: no border, no shadow. */
+  background:
+    linear-gradient(to right,
+      transparent calc(var(--gutter) - 10px),
+      var(--paper-margin) calc(var(--gutter) - 10px),
+      var(--paper-margin) calc(var(--gutter) - 8px),
+      transparent calc(var(--gutter) - 8px)),
+    repeating-linear-gradient(to bottom,
+      transparent 0 31px,
+      var(--paper-rule) 31px 32px),
+    var(--paper);
 }
 
 .team h2 {
