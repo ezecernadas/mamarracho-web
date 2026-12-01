@@ -30,6 +30,13 @@ class TeamSectionTest(unittest.TestCase):
     def test_no_role_descriptions(self):
         self.assertEqual(self.section.find_all(lambda n: "member__role" in n.classes), [])
 
+    def test_intro_sits_between_title_and_photos(self):
+        intros = self.section.find_all(lambda n: n.tag == "p" and "team__intro" in n.classes)
+        self.assertEqual(len(intros), 1)
+        self.assertIn("cuatro amigos", intros[0].text())
+        title, intro, photos = (self.source.find(m) for m in ('id="equipo-title"', 'class="team__intro"', 'class="team__list"'))
+        self.assertTrue(title < intro < photos)
+
     def test_only_franqito_links(self):
         links = self.section.find_all(lambda n: n.tag == "a")
         self.assertEqual([a.attrs.get("href") for a in links], ["https://www.youtube.com/@FranqitoM"])

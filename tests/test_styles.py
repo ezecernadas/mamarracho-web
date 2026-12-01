@@ -186,6 +186,11 @@ class StylesTest(unittest.TestCase):
         self.assertNotIn("box-shadow", team)
         self.assertRegex(self.css, r"--paper:\s*#[0-9A-Fa-f]{6}")
 
+    def test_team_intro_follows_the_ruled_lines(self):
+        intro = re.search(r"(?m)^\.team__intro\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("line-height: 32px", intro, "one text line per ruled line")
+        self.assertRegex(intro, r"max-width:\s*\d+ch")
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")
