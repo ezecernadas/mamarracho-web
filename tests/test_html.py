@@ -26,8 +26,11 @@ class PageStructureTest(unittest.TestCase):
         css = (INDEX_PATH.parent / "styles.css").read_text(encoding="utf-8")
         self.assertIn("assets/logo-lettering.svg", self.source + css)
 
-    def test_hero_uses_brand_slogan(self):
-        self.assertEqual(self.tags("h1")[0].text(), "Hacemos lo que otros no se atreven.")
+    def test_hero_sells_the_product(self):
+        self.assertEqual(self.tags("h1")[0].text(), "Cookies que son un mamarracho.")
+        lead = self.root.find_all(lambda n: "hero__lead" in n.classes)[0].text()
+        self.assertEqual(lead, "Gordas, rellenas y hechas a mano. Las vendemos en pop ups por Buenos Aires, en tandas limitadas.")
+        self.assertNotIn("serie", lead.lower(), "the hero is about the business; the series has its own section")
 
     def test_nav_section_links(self):
         nav = self.tags("nav")[0]

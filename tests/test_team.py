@@ -34,6 +34,7 @@ class TeamSectionTest(unittest.TestCase):
         intros = self.section.find_all(lambda n: n.tag == "p" and "team__intro" in n.classes)
         self.assertEqual(len(intros), 1)
         self.assertIn("cuatro amigos", intros[0].text())
+        self.assertTrue(intros[0].text().startswith("Hacemos lo que otros no se atreven."), "the brand slogan lives here")
         title, intro, photos = (self.source.find(m) for m in ('id="equipo-title"', 'class="team__intro"', 'class="team__list"'))
         self.assertTrue(title < intro < photos)
 
