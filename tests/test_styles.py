@@ -103,12 +103,21 @@ class StylesTest(unittest.TestCase):
     def test_hero_sticker_boils_like_stop_motion(self):
         keyframes = re.search(r"@keyframes sticker-boil\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(keyframes)
-        frames = re.findall(r"translate\((-?\d+)px,\s*(-?\d+)px\)\s*rotate\((-?[\d.]+)deg\)", keyframes.group(1))
-        self.assertEqual(len(set(frames)), 3, "three distinct poses")
-        for dx, dy, deg in frames:
+        body = keyframes.group(1)
+        self.assertNotIn("opacity", body)
+        frames = re.findall(r"([\d.]+)%\s*\{\s*transform:\s*translate\((-?\d+)px,\s*(-?\d+)px\)\s*rotate\((-?[\d.]+)deg\)", body)
+        frames.sort(key=lambda f: float(f[0]))
+        poses = [f for f in frames if float(f[0]) < 100]
+        rest = [f for f in frames if float(f[0]) == 100]
+        self.assertEqual(len(poses), 4, "four held poses per cycle (an even count keeps the tilt alternating on loop)")
+        for _, dx, dy, deg in poses:
             self.assertLessEqual(max(abs(int(dx)), abs(int(dy))), 2, "poses stay within 2px")
             self.assertLessEqual(abs(float(deg) + 4), 1, "tilt stays within 1deg of the resting -4deg")
-        self.assertNotIn("opacity", keyframes.group(1))
+        # Right (less negative than -4) and left (more negative) must alternate, including across the loop.
+        sides = [float(deg) > -4 for _, _, _, deg in poses]
+        for a, b in zip(sides, sides[1:] + sides[:1]):
+            self.assertNotEqual(a, b, f"tilt must alternate right/left: {[p[3] for p in poses]}")
+        self.assertEqual(rest[0][1:], ("0", "0", "-4"), "the final frame is the resting pose")
 
     def test_hero_sticker_boil_stops_before_five_seconds(self):
         img = re.search(r"(?m)^\.hero__art img\s*\{([^}]*)\}", self.css).group(1)

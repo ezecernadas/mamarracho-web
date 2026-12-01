@@ -281,21 +281,28 @@ section[id] {
   object-fit: contain;
   transform: rotate(-4deg);
   filter: drop-shadow(5px 5px 0 rgba(30, 10, 46, 0.35));
-  /* Stop-motion "boil": 3 held poses at ~8 fps (375ms per cycle), 10 cycles = 3.75s, then it rests.
+  /* Stop-motion "boil": 4 held poses at 8 fps (500ms per cycle), 7 cycles = 3.5s, then it rests.
      Under 5s on purpose (WCAG 2.2.2). sticker.js replays it on hover or tap. */
-  animation: sticker-boil 375ms steps(1, end) 10 forwards;
+  animation: sticker-boil 500ms steps(1, end) 7 forwards;
 }
 
 @keyframes sticker-boil {
-  0%,
-  100% {
-    transform: translate(0px, 0px) rotate(-4deg);
-  }
-  33.333% {
+  /* Right, left, right, left: an even number of poses so the tilt keeps alternating when the cycle loops. */
+  0% {
     transform: translate(2px, -1px) rotate(-3.2deg);
   }
-  66.667% {
+  25% {
     transform: translate(-1px, 1px) rotate(-4.8deg);
+  }
+  50% {
+    transform: translate(1px, 1px) rotate(-3.4deg);
+  }
+  75% {
+    transform: translate(-2px, 0px) rotate(-4.6deg);
+  }
+  /* Only shown once the last cycle ends (fill-mode forwards): the resting pose. */
+  100% {
+    transform: translate(0px, 0px) rotate(-4deg);
   }
 }
 
