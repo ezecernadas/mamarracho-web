@@ -24,6 +24,8 @@
   --space-m: 16px;
   --space-l: 32px;
   --space-xl: 64px;
+
+  --gutter: clamp(16px, 4vw, 48px);
 }
 
 /* --- Base ---------------------------------------------------------------- */
@@ -74,9 +76,9 @@ h3 {
 
 .container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: var(--space-m);
+  padding-inline: var(--gutter);
 }
 
 /* --- Buttons ------------------------------------------------------------- */
@@ -253,7 +255,7 @@ section[id] {
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-size: clamp(2.25rem, 5vw, 4rem);
   letter-spacing: -0.02em;
 }
 
@@ -465,9 +467,9 @@ section[id] {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: var(--space-m);
-    margin-inline: calc(-1 * var(--space-m));
-    padding-inline: var(--space-m);
-    scroll-padding-inline: var(--space-m);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
   }
 
   .series__list > li {
@@ -597,6 +599,7 @@ a.member__name {
 }
 
 .cookies__lead {
+  max-width: 70ch;
   margin: var(--space-s) 0 var(--space-l);
 }
 

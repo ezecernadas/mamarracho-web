@@ -73,6 +73,20 @@ class StylesTest(unittest.TestCase):
         self.assertIn("position: sticky", rule.group(1))
         self.assertRegex(self.css, r"scroll-margin-top")
 
+    def test_container_uses_wide_screens(self):
+        rule = re.search(r"\.container\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("max-width: 1280px", rule)
+        self.assertIn("padding-inline: var(--gutter)", rule)
+        self.assertRegex(self.css, r"--gutter:\s*clamp\(16px,\s*4vw,\s*48px\)")
+
+    def test_running_text_stays_readable(self):
+        rule = re.search(r"\.hero__lead\s*\{([^}]*)\}", self.css).group(1)
+        self.assertRegex(rule, r"max-width:\s*\d+ch")
+
+    def test_hero_title_grows_on_large_screens(self):
+        rule = re.search(r"\.hero h1\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("4rem)", rule)
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")
