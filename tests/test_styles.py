@@ -167,6 +167,16 @@ class StylesTest(unittest.TestCase):
         self.assertIsNotNone(stacked, "the map stacks under the info on narrow screens")
         self.assertIn("grid-template-columns: 1fr", stacked.group(1))
 
+    def test_team_zigzags_instead_of_stairs(self):
+        team = re.search(r"(?m)^\.team__list\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("align-items: start", team, "top-aligned, so photo height doesn't create a staircase")
+        img = re.search(r"(?m)^\.member img\s*\{([^}]*)\}", self.css).group(1)
+        self.assertIn("aspect-ratio: 6 / 7", img)
+        self.assertIn("object-fit: cover", img)
+        odd = re.search(r"(?m)^\.member:nth-child\(odd\)\s*\{([^}]*)\}", self.css)
+        self.assertIsNotNone(odd, "odd members sit lower: down, up, down, up")
+        self.assertIn("margin-top: 36px", odd.group(1))
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")
