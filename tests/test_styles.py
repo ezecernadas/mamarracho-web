@@ -42,6 +42,37 @@ class StylesTest(unittest.TestCase):
         self.assertIsNotNone(color)
         self.assertNotEqual(color.group(1), "var(--violet)")
 
+    def test_buttons_have_press_state(self):
+        rule = re.search(r"\.btn:active\s*\{([^}]*)\}", self.css)
+        self.assertIsNotNone(rule, "buttons need an instant :active state")
+        self.assertIn("transform", rule.group(1))
+        self.assertIn("transition-duration: 0s", rule.group(1))
+
+    def test_hover_only_on_hover_devices(self):
+        outside = re.sub(r"@media\s*\(hover:\s*hover\)\s*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}", "", self.css)
+        self.assertNotRegex(outside, r":hover", "every :hover rule must sit inside @media (hover: hover)")
+        self.assertRegex(self.css, r"@media\s*\(hover:\s*hover\)")
+
+    def test_font_sizes_scale_with_user_setting(self):
+        sizes = re.findall(r"font-size\s*:\s*([^;]+);", self.css)
+        self.assertTrue(sizes)
+        for value in sizes:
+            with self.subTest(font_size=value):
+                self.assertNotRegex(value, r"\d+px", "font sizes must use rem so they follow the user's text size")
+
+    def test_large_display_text_is_tracked_tight(self):
+        for selector in (r"\.popup__when", r"\.hero h1"):
+            with self.subTest(selector=selector):
+                rule = re.search(selector + r"\s*\{([^}]*)\}", self.css)
+                self.assertIsNotNone(rule)
+                self.assertRegex(rule.group(1), r"letter-spacing\s*:\s*-0\.0\d+em")
+
+    def test_header_is_sticky(self):
+        rule = re.search(r"\.site-header\s*\{([^}]*)\}", self.css)
+        self.assertIsNotNone(rule)
+        self.assertIn("position: sticky", rule.group(1))
+        self.assertRegex(self.css, r"scroll-margin-top")
+
     def test_reduced_motion_rule(self):
         match = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\}\s*\}", self.css, re.S)
         self.assertIsNotNone(match, "missing prefers-reduced-motion media query")

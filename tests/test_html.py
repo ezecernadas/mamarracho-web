@@ -29,6 +29,13 @@ class PageStructureTest(unittest.TestCase):
     def test_hero_uses_brand_slogan(self):
         self.assertEqual(self.tags("h1")[0].text(), "Hacemos lo que otros no se atreven.")
 
+    def test_nav_section_links(self):
+        nav = self.tags("nav")[0]
+        hrefs = [a.attrs.get("href") for a in nav.find_all(lambda n: n.tag == "a")]
+        self.assertEqual([h for h in hrefs if h.startswith("#")], ["#popup", "#serie", "#cookies"])
+        for target in ("popup", "serie", "cookies"):
+            self.assertIn(f'id="{target}"', self.source)
+
     def test_single_h1(self):
         h1s = self.tags("h1")
         self.assertEqual(len(h1s), 1)

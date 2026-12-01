@@ -41,6 +41,10 @@ class PopupSectionTest(unittest.TestCase):
         self.assertTrue(links[0].attrs.get("href", "").startswith(MAPS_PREFIX))
         self.assertIn("Nazca+2893", links[0].attrs["href"])
 
+    def test_popup_card_mentions_instagram_once(self):
+        card = re.sub(r"<!--.*?-->", "", self.block(), flags=re.S)
+        self.assertEqual(card.count("Instagram"), 1, "one Instagram button, no repeated note")
+
     def test_popup_empty_state_commented(self):
         block = self.block()
         self.assertIn(EMPTY_STATE, block)
