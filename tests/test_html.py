@@ -49,6 +49,11 @@ class PageStructureTest(unittest.TestCase):
     def test_sticker_script_loaded(self):
         self.assertRegex(self.source, r'<script type="module" src="sticker\.js"></script>')
 
+    def test_demo_is_not_indexed(self):
+        robots = [m for m in self.tags("meta") if m.attrs.get("name") == "robots"]
+        self.assertEqual(len(robots), 1)
+        self.assertIn("noindex", robots[0].attrs.get("content", ""))
+
     def test_single_h1(self):
         h1s = self.tags("h1")
         self.assertEqual(len(h1s), 1)
