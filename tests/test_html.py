@@ -26,6 +26,9 @@ class PageStructureTest(unittest.TestCase):
         css = (INDEX_PATH.parent / "styles.css").read_text(encoding="utf-8")
         self.assertIn("assets/logo-lettering.svg", self.source + css)
 
+    def test_hero_uses_brand_slogan(self):
+        self.assertEqual(self.tags("h1")[0].text(), "Hacemos lo que otros no se atreven.")
+
     def test_single_h1(self):
         h1s = self.tags("h1")
         self.assertEqual(len(h1s), 1)

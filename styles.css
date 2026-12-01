@@ -257,7 +257,7 @@ h3 {
   color: var(--violet);
 }
 
-.popup__when time {
+.popup__when time span {
   white-space: nowrap;
 }
 
@@ -474,6 +474,201 @@ a.member__name {
 @media (max-width: 639px) {
   .team__list {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.popup__address {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* --- Pop up details ------------------------------------------------------ */
+
+.popup__details {
+  margin: var(--space-m) 0 0;
+  padding-left: 1.2em;
+  font-size: 17px;
+}
+
+.popup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+/* --- Team roles ---------------------------------------------------------- */
+
+.member__role {
+  order: 3;
+  max-width: 22ch;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+/* --- Shared sticker ------------------------------------------------------ */
+
+.sticker {
+  position: absolute;
+  top: -14px;
+  right: 12px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  padding: 2px 12px;
+  background: var(--sky);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  transform: rotate(6deg);
+}
+
+/* --- Cookies ------------------------------------------------------------- */
+
+.cookies {
+  padding-block: var(--space-xl);
+}
+
+.cookies h2,
+.how h2 {
+  font-size: clamp(28px, 4vw, 36px);
+}
+
+.cookies__lead {
+  margin: var(--space-s) 0 var(--space-l);
+}
+
+.cookies__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.flavor {
+  position: relative;
+  background: var(--white);
+  padding: var(--space-m);
+}
+
+.flavor:nth-child(odd) { transform: rotate(-1deg); }
+.flavor:nth-child(even) { transform: rotate(1deg); }
+
+.flavor__cookie {
+  display: block;
+  width: 64%;
+  aspect-ratio: 1;
+  margin: var(--space-s) auto var(--space-m);
+  border: var(--border);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 35%, var(--ink) 0 6%, transparent 7%),
+    radial-gradient(circle at 62% 28%, var(--ink) 0 5%, transparent 6%),
+    radial-gradient(circle at 55% 62%, var(--ink) 0 7%, transparent 8%),
+    radial-gradient(circle at 28% 66%, var(--ink) 0 4%, transparent 5%),
+    var(--dough, #D9A066);
+}
+
+.flavor h3 {
+  font-size: 22px;
+}
+
+.flavor p {
+  margin: var(--space-s) 0 0;
+  font-size: 15px;
+}
+
+/* --- How it works + goal ------------------------------------------------- */
+
+.how {
+  padding-block: var(--space-xl);
+}
+
+.how__steps {
+  list-style: none;
+  margin: var(--space-l) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-m);
+}
+
+.step {
+  background: var(--white);
+  padding: var(--space-m);
+  display: flex;
+  gap: var(--space-m);
+  align-items: flex-start;
+}
+
+.step p {
+  margin: 0;
+}
+
+.step__num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--white);
+  background: var(--violet);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.goal {
+  background: var(--violet);
+  color: var(--white);
+  padding: var(--space-l);
+}
+
+.goal p {
+  margin: 0 0 var(--space-s);
+}
+
+.goal__title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.1;
+}
+
+.goal__bar {
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin: var(--space-m) 0;
+  appearance: none;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.goal__bar::-webkit-progress-bar {
+  background: var(--white);
+}
+
+.goal__bar::-webkit-progress-value {
+  background: var(--orange);
+}
+
+.goal__bar::-moz-progress-bar {
+  background: var(--orange);
+}
+
+.goal__count {
+  font-family: var(--font-hand);
+  font-size: 22px;
+}
+
+@media (max-width: 720px) {
+  .how__steps {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mamarracho! · Cookies</title>
-  <meta name="description" content="Cookies gordas, hechas a mano. Enterate dónde y cuándo es el próximo pop up de Mamarracho.">
+  <meta name="description" content="Hacemos lo que otros no se atreven. Cookies hechas a mano en pop ups por Buenos Aires: enterate dónde y cuándo es el próximo.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +23,8 @@
   <main>
     <section class="hero container">
       <div class="hero__text">
-        <h1>Cookies gordas, hechas a mano.</h1>
-        <p class="hero__lead">Salimos con pop ups por la ciudad.</p>
+        <h1>Hacemos lo que otros no se atreven.</h1>
+        <p class="hero__lead">Cookies gordas, hechas a mano. Las vendemos en pop ups por Buenos Aires, y lo contamos todo en la serie.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#popup">Ver el próximo pop up</a>
           <a class="btn btn--secondary" href="https://www.instagram.com/mamarracho.ar/" target="_blank" rel="noopener">Instagram</a>
@@ -43,12 +43,21 @@
            and the place in the Maps link (spaces as +). -->
       <div class="popup__card box">
         <p class="popup__when">
-          <time datetime="2026-11-07T14:00">07/11 · 14:00</time>
+          <time datetime="2026-12-06T15:00"><span>Dom 06/12 ·</span> <span>15:00</span></time>
         </p>
-        <p class="popup__where">Parque Chacabuco</p>
+        <p class="popup__where">Punto de Partida</p>
+        <p class="popup__address">Av. Nazca 2893, CABA</p>
+        <ul class="popup__details">
+          <li>Con reserva previa: turnos de 1 hora</li>
+          <li>Cada turno incluye cookie + bebida</li>
+          <li>Juego de mesa con premios para los que ganen</li>
+        </ul>
         <div class="popup__footer">
-          <p class="popup__note">300 cookies</p>
-          <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&query=Parque+Chacabuco,+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a>
+          <p class="popup__note">Más info en Instagram</p>
+          <div class="popup__actions">
+            <a class="btn btn--secondary" href="https://www.instagram.com/mamarracho.ar/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&query=Av.+Nazca+2893,+CABA" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
         </div>
       </div>
 
@@ -145,17 +154,73 @@
         </li>
         <li class="member">
           <span class="member__name">Julian</span>
+          <span class="member__role">Hizo las remeras</span>
           <img src="assets/team/julian.jpg" alt="Julian" width="264" height="290" loading="lazy">
         </li>
         <li class="member">
           <span class="member__name">Vitu</span>
+          <span class="member__role">Imprime en 3D los llaveros</span>
           <img src="assets/team/vitu.jpg" alt="Vitu" width="275" height="325" loading="lazy">
         </li>
         <li class="member">
           <a class="member__name" href="https://www.youtube.com/@FranqitoM" target="_blank" rel="noopener">Franqito</a>
+          <span class="member__role">El de los videos. Dibujó el mono con Maya</span>
           <img src="assets/team/franqito.jpg" alt="Franqito" width="269" height="319" loading="lazy">
         </li>
       </ul>
+    </section>
+
+    <section id="cookies" class="cookies container" aria-labelledby="cookies-title">
+      <h2 id="cookies-title">Las cookies</h2>
+      <p class="cookies__lead">Los sabores cambian en cada pop up. Las hornea Vero, pastelera con más de 10 años de oficio.</p>
+      <ul class="cookies__list">
+        <li class="flavor box">
+          <span class="flavor__cookie" style="--dough:#D9A066" aria-hidden="true"></span>
+          <h3>La Clásica</h3>
+          <p>Vainilla con chips de chocolate. Crocante por fuera, blandita por dentro.</p>
+        </li>
+        <li class="flavor box">
+          <span class="sticker">la más pedida</span>
+          <span class="flavor__cookie" style="--dough:#8A5A3B" aria-hidden="true"></span>
+          <h3>Nutella</h3>
+          <p>Rellena de Nutella.</p>
+        </li>
+        <li class="flavor box">
+          <span class="flavor__cookie" style="--dough:#C98B4E" aria-hidden="true"></span>
+          <h3>Kinder</h3>
+          <p>Con chocolate Kinder.</p>
+        </li>
+        <li class="flavor box">
+          <span class="flavor__cookie" style="--dough:#9E2B35" aria-hidden="true"></span>
+          <h3>Red Velvet</h3>
+          <p>Red velvet de chocolate con chips de chocolate blanco.</p>
+        </li>
+        <li class="flavor box">
+          <span class="sticker">¡nueva!</span>
+          <span class="flavor__cookie" style="--dough:#3B2F2F" aria-hidden="true"></span>
+          <h3>Cookies and Cream</h3>
+          <p>Con Oreo adentro y una sorpresa.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="como-funciona" class="how container" aria-labelledby="como-funciona-title">
+      <h2 id="como-funciona-title">Cómo funciona</h2>
+      <ol class="how__steps">
+        <li class="step box"><span class="step__num">1</span><p>Anunciamos el pop up en Instagram, siempre antes que en ningún lado.</p></li>
+        <li class="step box"><span class="step__num">2</span><p>Horneamos una tanda limitada: en el primero fueron 300 cookies.</p></li>
+        <li class="step box"><span class="step__num">3</span><p>Cuando se acaban, se acaban. Vení temprano.</p></li>
+      </ol>
+
+      <!-- GOAL:START -->
+      <!-- To update: change value and the sold count text. -->
+      <div class="goal box">
+        <p class="goal__title">La meta: 10.000 cookies</p>
+        <p>Con eso compramos un food truck y salimos de gira por Argentina, Uruguay y quizás Chile.</p>
+        <progress class="goal__bar" max="10000" value="270" aria-label="Cookies vendidas">270 de 10.000</progress>
+        <p class="goal__count">Vamos unas <strong>270</strong> de 10.000, después del Pop Up #1.</p>
+      </div>
+      <!-- GOAL:END -->
     </section>
   </main>
 

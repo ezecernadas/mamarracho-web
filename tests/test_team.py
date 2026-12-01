@@ -27,6 +27,16 @@ class TeamSectionTest(unittest.TestCase):
                 self.assertEqual(img.attrs.get("alt"), name)
                 self.assertTrue(img.attrs.get("width") and img.attrs.get("height"))
 
+    def test_known_roles_only(self):
+        roles = {}
+        for member, name in zip(self.members, TEAM):
+            found = member.find_all(lambda n: "member__role" in n.classes)
+            roles[name] = found[0].text() if found else None
+        self.assertIsNone(roles["Sebi"], "Sebi's role is not confirmed")
+        self.assertIn("remeras", roles["Julian"])
+        self.assertIn("3D", roles["Vitu"])
+        self.assertIn("mono", roles["Franqito"])
+
     def test_only_franqito_links(self):
         links = self.section.find_all(lambda n: n.tag == "a")
         self.assertEqual([a.attrs.get("href") for a in links], ["https://www.youtube.com/@FranqitoM"])
