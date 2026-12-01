@@ -61,3 +61,31 @@ assets/  logo.svg, logo-lettering.svg, mono.png
 - **Monkey image:** `mono.png` is a low-resolution crop that should be replaced with the original artwork.
 - **Paper texture:** a subtle SVG noise sits over the `#FEF8E9` background. It is decorative and kept in CSS.
 - **Fonts:** they load from Google Fonts with `display=swap`.
+
+## Addendum (2026-12-01): The series + who we are
+
+Approved in conversation. It goes right after the next pop up section, because many visitors arrive from the series.
+
+**Section `#serie`: "La serie"**
+- A lead line, "Cómo armamos Mamarracho, capítulo a capítulo.", followed by the 6 chapters from `docs/series-videos.md`, oldest first, labelled "Cap. 1" through "Cap. 6".
+  The newest one also carries a "¡nuevo!" sticker.
+- Each chapter is a thumbnail (`https://i.ytimg.com/vi/<ID>/hqdefault.jpg`) with its title.
+  - Without JS, the thumbnail is a plain link to the video on YouTube that opens in a new tab.
+  - With JS (`series.js`, progressive enhancement), clicking it swaps the thumbnail for a
+    `youtube-nocookie.com` iframe that autoplays. The player only loads when someone asks for it.
+- The layout is a 3-column grid on desktop and 2 columns on tablet. On mobile it becomes a horizontal row with
+  scroll-snap inside its own container; the page itself never scrolls horizontally.
+- The "Ver el canal" link points to https://www.youtube.com/@FranquiTWO and is a neutral secondary button.
+
+**Section `#equipo`: "Quiénes somos"**
+- Sebi, Julian, Vitu and Franqito, in that order. Franqito goes last, matching the video's order.
+- Each one is a photo cutout with a white border, slightly rotated as if pasted into the notebook, with the name
+  handwritten above it in Gochi Hand.
+- No roles and no social links, because neither has been confirmed. Only Franqito's name links out, to
+  https://www.youtube.com/@FranqitoM.
+- The photos in `assets/team/*.jpg` are low-resolution placeholders cropped from a video frame, and
+  Franqito's has glare. **Replace them before publishing.**
+
+Ruling: the spec said "no runtime JS". It now allows one small progressive-enhancement script, because
+loading six YouTube players up front would make the page heavy. Without the script the page still works,
+with every chapter linking out to YouTube.
