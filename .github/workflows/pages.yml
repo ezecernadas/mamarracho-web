@@ -39,6 +39,7 @@ jobs:
           mkdir -p _site/assets
           cp index.html styles.css series.js sticker.js _site/
           cp -r assets/team _site/assets/
+          cp -r assets/cookies _site/assets/
           cp assets/logo.svg assets/logo-lettering.svg assets/mono-skate-sticker.svg _site/assets/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

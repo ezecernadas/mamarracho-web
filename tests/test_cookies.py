@@ -1,6 +1,6 @@
 import unittest
 
-from html_helpers import parse, read_source
+from html_helpers import INDEX_PATH, parse, read_source
 
 FLAVORS = ["La Clásica", "Nutella", "Kinder", "Red Velvet", "Cookies and Cream"]
 
@@ -19,6 +19,24 @@ class CookiesAndHowItWorksTest(unittest.TestCase):
         cards = self.section("cookies").find_all(lambda n: "flavor" in n.classes)
         names = [c.find_all(lambda n: n.tag == "h3")[0].text() for c in cards]
         self.assertEqual(names, FLAVORS)
+
+    def test_each_flavor_has_its_own_sticker_drawing(self):
+        slugs = ["clasica", "nutella", "kinder", "red-velvet", "cookies-and-cream"]
+        cards = self.section("cookies").find_all(lambda n: "flavor" in n.classes)
+        for card, slug in zip(cards, slugs):
+            imgs = card.find_all(lambda n: n.tag == "img")
+            with self.subTest(slug=slug):
+                self.assertEqual(len(imgs), 1)
+                self.assertEqual(imgs[0].attrs.get("src"), f"assets/cookies/{slug}.svg")
+                self.assertEqual(imgs[0].attrs.get("alt"), "", "decorative: the name is right below")
+                self.assertTrue((INDEX_PATH.parent / "assets" / "cookies" / f"{slug}.svg").exists())
+                self.assertNotIn("box", card.classes, "stickers sit on the page, not inside cards")
+
+    def test_flavor_descriptions_are_one_short_line(self):
+        for card in self.section("cookies").find_all(lambda n: "flavor" in n.classes):
+            text = card.find_all(lambda n: n.tag == "p")[0].text()
+            with self.subTest(text=text):
+                self.assertLessEqual(len(text), 34)
 
     def test_flavor_stickers(self):
         cards = self.section("cookies").find_all(lambda n: "flavor" in n.classes)

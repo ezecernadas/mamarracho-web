@@ -698,41 +698,56 @@ a.member__name {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: var(--space-l) var(--space-m);
 }
 
+/* A sheet of stickers, not a product grid: no cards, each one slightly tilted. */
 .flavor {
   position: relative;
-  background: var(--white);
-  padding: var(--space-m);
+  text-align: center;
 }
 
-.flavor:nth-child(odd) { transform: rotate(-1deg); }
-.flavor:nth-child(even) { transform: rotate(1deg); }
+.flavor img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(4px 4px 0 rgba(30, 10, 46, 0.3));
+}
 
-.flavor__cookie {
-  display: block;
-  width: 64%;
-  aspect-ratio: 1;
-  margin: var(--space-s) auto var(--space-m);
-  border: var(--border);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 35%, var(--ink) 0 6%, transparent 7%),
-    radial-gradient(circle at 62% 28%, var(--ink) 0 5%, transparent 6%),
-    radial-gradient(circle at 55% 62%, var(--ink) 0 7%, transparent 8%),
-    radial-gradient(circle at 28% 66%, var(--ink) 0 4%, transparent 5%),
-    var(--dough, #D9A066);
+.flavor:nth-child(1) img { transform: rotate(-6deg); }
+.flavor:nth-child(2) img { transform: rotate(4deg); }
+.flavor:nth-child(3) img { transform: rotate(-3deg); }
+.flavor:nth-child(4) img { transform: rotate(7deg); }
+.flavor:nth-child(5) img { transform: rotate(-5deg); }
+
+.flavor .sticker {
+  top: -6px;
+  right: 4%;
+  z-index: 1;
 }
 
 .flavor h3 {
+  margin-top: var(--space-s);
   font-size: 1.375rem;
 }
 
 .flavor p {
-  margin: var(--space-s) 0 0;
+  margin: 4px 0 0;
   font-size: 0.9375rem;
+}
+
+@media (max-width: 899px) {
+  .cookies__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 519px) {
+  .cookies__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* --- How it works + goal ------------------------------------------------- */
