@@ -1,0 +1,49 @@
+import re
+import unittest
+
+from html_helpers import parse, read_source
+
+START, END = "<!-- POPUP:START -->", "<!-- POPUP:END -->"
+EMPTY_STATE = "Pronto anunciamos el próximo. Seguinos en Instagram."
+MAPS_PREFIX = "https://www.google.com/maps/search/?api=1&query="
+
+
+class PopupSectionTest(unittest.TestCase):
+    def setUp(self):
+        self.source = read_source()
+
+    def block(self) -> str:
+        start, end = self.source.find(START), self.source.find(END)
+        self.assertNotEqual(start, -1, "missing POPUP:START marker")
+        self.assertNotEqual(end, -1, "missing POPUP:END marker")
+        return self.source[start + len(START):end]
+
+    def test_popup_markers(self):
+        section_start = self.source.find('id="popup"')
+        section_end = self.source.find("</section>", section_start)
+        start, end = self.source.find(START), self.source.find(END)
+        self.assertTrue(section_start < start < end < section_end, "markers must sit inside #popup, START before END")
+
+    def test_popup_content(self):
+        root = parse(self.block())
+        times = root.find_all(lambda n: n.tag == "time")
+        self.assertEqual(len(times), 1)
+        self.assertEqual(times[0].attrs.get("datetime"), "2026-11-07T14:00")
+        self.assertIn("07/11", times[0].text())
+        self.assertIn("14:00", times[0].text())
+        text = root.text()
+        self.assertIn("Parque Chacabuco", text)
+        self.assertIn("300 cookies", text)
+        links = root.find_all(lambda n: n.tag == "a" and n.text() == "Cómo llegar")
+        self.assertEqual(len(links), 1)
+        self.assertTrue(links[0].attrs.get("href", "").startswith(MAPS_PREFIX))
+
+    def test_popup_empty_state_commented(self):
+        block = self.block()
+        self.assertIn(EMPTY_STATE, block)
+        without_comments = re.sub(r"<!--.*?-->", "", block, flags=re.S)
+        self.assertNotIn(EMPTY_STATE, without_comments)
+
+
+if __name__ == "__main__":
+    unittest.main()

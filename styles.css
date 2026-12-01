@@ -226,6 +226,60 @@ h3 {
   }
 }
 
+/* --- Next pop up --------------------------------------------------------- */
+
+.popup {
+  padding-block: var(--space-xl);
+}
+
+.popup h2 {
+  font-size: clamp(28px, 4vw, 36px);
+  margin-bottom: var(--space-m);
+}
+
+.popup__card {
+  background: var(--white);
+  padding: var(--space-l);
+}
+
+.popup__card p {
+  margin: 0;
+}
+
+.popup__when {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 8vw, 72px);
+  line-height: 1;
+  color: var(--violet);
+}
+
+.popup__when time {
+  white-space: nowrap;
+}
+
+.popup__where {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.1;
+  margin-top: var(--space-s);
+  overflow-wrap: anywhere;
+}
+
+.popup__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+}
+
+.popup__note {
+  font-family: var(--font-hand);
+  font-size: 26px;
+  color: var(--orange);
+}
+
 /* --- Footer -------------------------------------------------------------- */
 
 .footer {
