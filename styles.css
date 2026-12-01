@@ -574,8 +574,9 @@ section[id] {
 
 .team__intro {
   margin: 0 0 var(--space-l);
-  /* 1ch is the width of "0", wider than the average letter: 58ch holds about 75 real characters. */
-  max-width: 58ch;
+  /* Fills most of the sheet: about 97 real characters per line (1ch is the width of "0").
+     Fine for two lines; narrow it to about 58ch if the copy grows into a paragraph. */
+  max-width: 75ch;
   font-size: 1.25rem;
   line-height: 32px;
 }
