@@ -548,7 +548,8 @@ section[id] {
 /* --- Team ---------------------------------------------------------------- */
 
 .team {
-  padding-block: var(--space-xl);
+  /* Top is one ruled line (32px) shorter than the bottom. */
+  padding-block: var(--space-l) var(--space-xl);
   margin-block: var(--space-l);
   border-radius: 6px;
   /* A sheet of ruled notebook paper, like the one they use to introduce themselves in the series.

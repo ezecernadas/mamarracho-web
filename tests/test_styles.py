@@ -181,6 +181,7 @@ class StylesTest(unittest.TestCase):
         team = re.search(r"(?m)^\.team\s*\{([^}]*)\}", self.css).group(1)
         self.assertIn("repeating-linear-gradient", team, "ruled lines")
         self.assertIn("var(--paper)", team)
+        self.assertIn("padding-block: var(--space-l) var(--space-xl)", team, "content starts one ruled line higher")
         self.assertNotIn("border:", team, "paper, not a card: no border")
         self.assertNotIn("box-shadow", team)
         self.assertRegex(self.css, r"--paper:\s*#[0-9A-Fa-f]{6}")
